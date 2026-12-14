@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chess</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <section class="board-area">
+      <div class="player-bar" id="top-bar">
+        <span class="player-name" id="top-name">Computer</span>
+        <span class="captured" id="top-captured"></span>
+      </div>
+      <div class="board-wrap">
+        <div id="board" class="board" role="grid" aria-label="Chess board"></div>
+        <div id="promotion" class="promotion hidden" role="dialog" aria-label="Choose promotion piece"></div>
+      </div>
+      <div class="player-bar" id="bottom-bar">
+        <span class="player-name" id="bottom-name">You</span>
+        <span class="captured" id="bottom-captured"></span>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <h1>Chess</h1>
+      <div id="status" class="status" aria-live="polite">White to move</div>
+
+      <div class="controls">
+        <label>Mode
+          <select id="mode">
+            <option value="ai">vs Computer</option>
+            <option value="pvp">2 Players</option>
+          </select>
+        </label>
+        <label id="side-label">Play as
+          <select id="side">
+            <option value="w">White</option>
+            <option value="b">Black</option>
+          </select>
+        </label>
+        <label id="level-label">Level
+          <select id="level">
+            <option value="1">Easy</option>
+            <option value="2" selected>Medium</option>
+            <option value="3">Hard</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="buttons">
+        <button id="new-game" class="primary">New game</button>
+        <button id="undo">Undo</button>
+        <button id="flip">Flip board</button>
+      </div>
+
+      <h2>Moves</h2>
+      <ol id="moves" class="moves"></ol>
+    </aside>
+  </main>
+
+  <script src="js/engine.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
