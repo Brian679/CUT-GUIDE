@@ -224,4 +224,5 @@ button:disabled { opacity: 0.5; cursor: default; }
 @media (max-width: 700px) {
   .app { padding: 10px; gap: 14px; }
   :root { --board-size: min(94vw, 640px); }
+  .panel { width: var(--board-size); max-width: none; }
 }

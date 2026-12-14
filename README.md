@@ -30,3 +30,14 @@ Open `index.html` in a browser. To serve it locally instead, run `python3 -m htt
 node tests/perft.test.js
 node tests/ai.test.js
 ```
+
+## Android app
+
+`android/` wraps the game in a WebView app. Build the APK on Ubuntu with:
+
+```
+sudo apt-get install aapt apksigner dalvik-exchange android-sdk-platform-23 zipalign
+android/build.sh   # → android/build/chess.apk
+```
+
+Pass `KEYSTORE=/path/to/key.keystore` (plus `KS_PASS` and `KS_ALIAS`) to sign with your own key; otherwise a new key is generated in `android/`. Updates must be signed with the same key as the installed app.
